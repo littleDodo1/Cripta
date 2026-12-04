@@ -1,0 +1,24 @@
+# Результаты шифрования и расшифрования
+/lab2/files/encrypted/
+/lab2/files/decrypted/
+/lab3/test-files/encrypted/
+/lab3/test-files/decrypted/
+
+# Локальные копии примеров и отчёт, создаваемый при запуске
+/lab3/test-files/MiatriSs_-_HEX_OF_PINK_FF006E.mp3
+/lab3/test-files/enc02EJv7fw (copy).jpg
+/lab4/results/primitive-roots.csv
+
+# Результаты сборки .NET
+bin/
+obj/
+TestResults/
+
+# Локальные настройки инструментов
+.vs/
+.idea/
+*.user
+*.suo
+/.agents/
+/.aws/
+/.codex/
