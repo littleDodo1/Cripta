@@ -19,6 +19,4 @@ TestResults/
 .idea/
 *.user
 *.suo
-/.agents/
 /.aws/
-/.codex/
