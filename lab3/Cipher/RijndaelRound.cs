@@ -18,7 +18,6 @@ internal sealed class RijndaelRound : IBlockCipherTransform
         byte[] coefficients = inverse ? [14, 11, 13, 9] : [2, 3, 1, 1];
         mix = coefficients.Select(tables.ProductsBy).ToArray();
 
-        // Состояние записано по столбцам: state[4 * столбец + строка].
         int columns = size / 4;
         int[] shifts = columns == 8 ? [0, 1, 3, 4] : [0, 1, 2, 3];
         shiftSource = new int[size];
@@ -74,7 +73,6 @@ internal sealed class RijndaelRound : IBlockCipherTransform
 
     private void MixColumns(byte[] state)
     {
-        // Каждая строка матрицы — циклический сдвиг предыдущей.
         for (int i = 0; i < state.Length; i += 4)
         {
             byte a = state[i], b = state[i + 1], c = state[i + 2], d = state[i + 3];

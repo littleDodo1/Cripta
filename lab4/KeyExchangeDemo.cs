@@ -7,7 +7,6 @@ namespace Lab4;
 
 internal static class KeyExchangeDemo
 {
-    // Родитель только пересылает строки между stdin и stdout двух процессов.
     public static async Task RunAsync()
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
@@ -19,7 +18,7 @@ internal static class KeyExchangeDemo
             aliceStarted = alice.Start();
             bobStarted = bob.Start();
             if (!aliceStarted || !bobStarted) throw new InvalidOperationException("Не удалось запустить оба процесса.");
-            Console.WriteLine($"Алиса PID {alice.Id}, Боб PID {bob.Id}. Группа ffdhe2048.");
+            Console.WriteLine($"Алиса PID {alice.Id}, Боб PID {bob.Id}");
 
             string publicA = await ReadLineAsync(alice.StandardOutput, timeout.Token);
             string publicB = await ReadLineAsync(bob.StandardOutput, timeout.Token);
@@ -80,7 +79,6 @@ internal static class KeyExchangeDemo
         else
         {
             byte[] challenge = decrypt(Convert.FromHexString(await ReadLineAsync(Console.In)));
-            // Боб меняет один бит и шифрует ответ тем же локально вычисленным ключом.
             challenge[0] ^= 1;
             Console.WriteLine(Convert.ToHexString(encrypt(challenge)));
         }
@@ -95,7 +93,7 @@ internal static class KeyExchangeDemo
             RedirectStandardInput = true,
             RedirectStandardOutput = true
         };
-        // Поддерживаем и ./lab4, и dotnet lab4.dll.
+
         if (Path.GetFileNameWithoutExtension(host).Equals("dotnet", StringComparison.OrdinalIgnoreCase))
             startInfo.ArgumentList.Add(typeof(KeyExchangeDemo).Assembly.Location);
         startInfo.ArgumentList.Add("peer");

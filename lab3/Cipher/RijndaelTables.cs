@@ -36,7 +36,6 @@ internal sealed class RijndaelTables
             byte x = (byte)i;
             if (inverse)
             {
-                // Сначала обратная аффинная подстановка, затем обращение в поле.
                 byte y = (byte)(Rotate(x, 1) ^ Rotate(x, 3) ^ Rotate(x, 6) ^ 0x05);
                 box[i] = InvertOrZero(y);
             }

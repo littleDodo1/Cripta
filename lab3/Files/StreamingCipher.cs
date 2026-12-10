@@ -31,7 +31,6 @@ public sealed class StreamingCipher
     public async Task EncryptAsync(Stream input, Stream output, long plainLength)
     {
         ArgumentOutOfRangeException.ThrowIfNegative(plainLength);
-        // Длина в заголовке позволяет отличить нули данных от набивки Zeros.
         byte[] header = new byte[sizeof(long)];
         BinaryPrimitives.WriteInt64LittleEndian(header, plainLength);
         await output.WriteAsync(header);
@@ -83,7 +82,6 @@ public sealed class StreamingCipher
                 await input.ReadExactlyAsync(last);
                 last = chain.Transform(last, encrypt: false);
                 FinalBlock.Validate(last, tailSize, padding);
-                // tailSize берём из исходной длины. Если последние байты данных равны нулю, они тоже записываются.
                 await output.WriteAsync(last.AsMemory(0, tailSize));
             }
         }
@@ -93,8 +91,6 @@ public sealed class StreamingCipher
 
     public async Task TransformFileAsync(string source, string destination, bool encrypt)
     {
-        // Публикуем результат лишь после успешной обработки последнего блока.
-        // File.Move также защищает существующий файл от случайной перезаписи.
         string target = Path.GetFullPath(destination);
         string temp = Path.Combine(Path.GetDirectoryName(target)!, Path.GetRandomFileName());
         await using var input = File.OpenRead(source);

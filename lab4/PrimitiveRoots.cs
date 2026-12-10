@@ -6,7 +6,6 @@ public static class PrimitiveRoots
 {
     private static readonly CryptoMathService MathService = new();
 
-    // Корни выдаются в порядке показателей, взаимно простых с φ(n).
     public static IEnumerable<int> FindAll(int modulus)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(modulus, 2);
@@ -20,7 +19,7 @@ public static class PrimitiveRoots
         if (modulusPrimes.Length != 1) return [];
 
         int prime = modulusPrimes[0];
-        int order = oddPart - oddPart / prime; // φ(2p^k) = φ(p^k)
+        int order = oddPart - oddPart / prime;
         int[] orderPrimes = PrimeDivisors(order);
         int generator = FindGenerator(modulus, order, orderPrimes);
         return EnumeratePowers(modulus, order, generator, orderPrimes);
@@ -56,7 +55,6 @@ public static class PrimitiveRoots
         for (int exponent = 1; exponent < order; exponent++)
         {
             if (!excluded[exponent]) yield return power;
-            // Следующая степень считается одним умножением вместо нового ModPow.
             power = (int)((long)power * generator % modulus);
         }
     }

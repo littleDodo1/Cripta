@@ -2,7 +2,7 @@ using System.Numerics;
 
 namespace Lab3.Field;
 
-// Бит i — коэффициент при x^i. Например, 0b1011 = x³ + x + 1.
+
 internal static class BinaryPolynomial
 {
     public static BigInteger Remainder(BigInteger value, BigInteger divisor) =>
@@ -44,7 +44,6 @@ internal static class BinaryPolynomial
     {
         if (value.IsOne) return;
 
-        // В характеристике 2 в производной остаются только нечётные степени.
         BigInteger derivative = 0;
         int degree = Degree(value);
         for (int i = 1; i <= degree; i += 2)
@@ -53,7 +52,6 @@ internal static class BinaryPolynomial
 
         if (derivative.IsZero)
         {
-            // Все степени чётные: p(x) = q(x)². Каждый множитель q встречается дважды.
             BigInteger root = 0;
             for (int i = 0; i <= degree; i += 2)
                 if (!(value >> i).IsEven)
@@ -79,9 +77,6 @@ internal static class BinaryPolynomial
 
     private static BigInteger FindBerlekampDivisor(BigInteger polynomial)
     {
-        // Ищем v² = v (mod p) методом Гаусса над GF(2).
-        // Для p без кратных множителей любое такое v, кроме 0 и 1,
-        // разбивает p на две части: gcd(v,p) и gcd(v+1,p).
         int degree = Degree(polynomial);
         var pivots = new BigInteger[degree];
         var combinations = new BigInteger[degree];

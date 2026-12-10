@@ -4,8 +4,6 @@ namespace Lab3.Field;
 
 public sealed class GaloisField
 {
-    // Модуль всегда имеет степень 8. В byte хранятся младшие коэффициенты,
-    // старший x^8 подразумевается: 0x1B задаёт x^8 + x^4 + x^3 + x + 1.
     private static readonly bool[] Irreducible = BuildModulusTable();
 
     public byte Add(byte a, byte b) => (byte)(a ^ b);
@@ -37,7 +35,6 @@ public sealed class GaloisField
     {
         ValidateModulus(modulus);
         if (value == 0) throw new DivideByZeroException("У нуля нет обратного элемента.");
-        // Ненулевые элементы образуют группу порядка 255: a^(-1) = a^254.
         byte result = 1;
         for (int exponent = 254; exponent > 0; exponent >>= 1)
         {
@@ -59,7 +56,6 @@ public sealed class GaloisField
         for (int low = 0; low < table.Length; low++)
         {
             table[low] = true;
-            // У приводимого полинома степени 8 есть делитель степени от 1 до 4.
             for (int divisor = 2; divisor < 32; divisor++)
             {
                 if (BinaryPolynomial.Remainder(0x100 | low, divisor).IsZero)

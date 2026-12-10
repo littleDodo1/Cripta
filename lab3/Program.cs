@@ -91,7 +91,6 @@ try
         string name = Path.GetFileName(source);
         string encrypted = Path.Combine(encryptedDirectory, name + ".enc");
         string restored = Path.Combine(decryptedDirectory, name);
-        // При повторном запуске сохраняем предыдущие результаты.
         for (int copy = 2; File.Exists(encrypted) || File.Exists(restored); copy++)
         {
             string copyName = $"{Path.GetFileNameWithoutExtension(name)}-{copy}{Path.GetExtension(name)}";
@@ -163,12 +162,10 @@ static async Task<string[]> GetExampleFilesAsync(string directory)
     string text = Path.Combine(directory, "пример.txt");
     if (!File.Exists(text))
         await File.WriteAllTextAsync(text, "Лабораторная №3. Проверка потока и текста UTF-8.\n");
-    // Два кадра 4×2 пикселя, один байт яркости на пиксель (формат YUV4MPEG2).
     string video = Path.Combine(directory, "пример.y4m");
     if (!File.Exists(video))
         await File.WriteAllTextAsync(video, "YUV4MPEG2 W4 H2 F1:1 Ip A1:1 Cmono\nFRAME\n12345678FRAME\n87654321", Encoding.ASCII);
 
-    // Размер на байт больше порции при 128-битном блоке. Последние два байта — нули данных.
     string withZeros = Path.Combine(directory, "нули-в-конце.bin");
     if (!File.Exists(withZeros))
     {
@@ -186,7 +183,6 @@ static async Task<string[]> GetExampleFilesAsync(string directory)
             if (!File.Exists(copy)) File.Copy(source, copy);
         }
     }
-    // Файл с нулями идёт первым, чтобы для него использовалась набивка Zeros.
     return [withZeros, .. Directory.GetFiles(directory).Where(file => file != withZeros).Order()];
 }
 

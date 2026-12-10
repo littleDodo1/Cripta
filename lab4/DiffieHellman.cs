@@ -7,7 +7,6 @@ namespace Lab4;
 
 internal sealed class DiffieHellman
 {
-    // ffdhe2048, RFC 7919, приложение A.1.
     private const string PrimeHex =
         "FFFFFFFFFFFFFFFFADF85458A2BB4A9AAFDC5620273D3CF1" +
         "D8B9C583CE2D3695A9E13641146433FBCC939DCE249B3EF9" +
@@ -34,7 +33,7 @@ internal sealed class DiffieHellman
         do
         {
             RandomNumberGenerator.Fill(bytes);
-            bytes[0] &= 0x7F; // q занимает 2047 бит.
+            bytes[0] &= 0x7F; 
             privateExponent = ReadUnsigned(bytes);
         } while (privateExponent < 2 || privateExponent >= Order);
     }
@@ -54,7 +53,6 @@ internal sealed class DiffieHellman
         BigInteger secret = MathService.ModPow(peerValue, privateExponent, Prime);
         byte[] material = ToFixedBytes(secret);
 
-        // Для демонстрации берём непересекающиеся байты общего секрета.
         byte[] desKey = material[^24..^16];
         byte[] rijndaelKey = material[^16..];
         KeyGenerator.SetDesOddParity(desKey);

@@ -9,14 +9,11 @@
 /lab3/test-files/enc02EJv7fw (copy).jpg
 /lab4/results/primitive-roots.csv
 
-# Результаты сборки .NET
 bin/
 obj/
 TestResults/
 
-# Локальные настройки инструментов
 .vs/
 .idea/
 *.user
 *.suo
-/.aws/

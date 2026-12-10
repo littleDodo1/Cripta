@@ -3,7 +3,6 @@ using lab1.Interfaces;
 
 namespace Lab3.Files;
 
-// Один экземпляр на поток данных. Между порциями сохраняется сцепление или счётчик.
 internal sealed class BlockMode(ISymmetricBlockCipher cipher, CipherMode mode, byte[] iv, ulong delta)
 {
     private byte[] feedback = (byte[])iv.Clone();
@@ -20,7 +19,6 @@ internal sealed class BlockMode(ISymmetricBlockCipher cipher, CipherMode mode, b
                 byte[] result = encrypt
                     ? cipher.EncryptBlock(Xor(block, feedback))
                     : Xor(cipher.DecryptBlock(block), feedback);
-                // CBC запоминает шифроблок, PCBC — XOR открытого и шифроблока.
                 feedback = mode == CipherMode.Pcbc ? Xor(block, result) : (encrypt ? result : block);
                 return result;
 
